@@ -7,7 +7,7 @@ run() { docker run --rm "$IMAGE" "$@"; }
 
 echo "--- extensions"
 modules=$(run php -m)
-for ext in bcmath exif gd intl pcntl pdo_mysql pdo_pgsql redis zip 'Zend OPcache'; do
+for ext in bcmath exif gd intl mbstring pcntl pdo_mysql pdo_pgsql redis zip 'Zend OPcache'; do
     printf '%s\n' "$modules" | grep -qix "$ext" || { echo "missing: $ext"; exit 1; }
 done
 if printf '%s\n' "$modules" | grep -qix xdebug; then echo "xdebug must not be loaded"; exit 1; fi
