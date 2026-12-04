@@ -1,6 +1,6 @@
 # PHP-FPM — базовый образ
 
-Базовый Docker-образ на базе **php:8.4-fpm-alpine / php:8.5-fpm-alpine** для проектов на Laravel. Содержит нужные расширения PHP и Composer.
+Базовый Docker-образ на базе **php:8.4-fpm-alpine / php:8.5-fpm-alpine / php:8.6-fpm-alpine** для проектов на Laravel. Содержит нужные расширения PHP и Composer.
 
 ## Содержимое образа
 
@@ -96,8 +96,8 @@ php -r 'var_dump(opcache_get_status() !== false);'
 
 | Тег                          | Описание                                                       |
 | ---------------------------- | -------------------------------------------------------------- |
-| `8.4-fpm`, `8.5-fpm`         | Плавающий тег: последняя сборка этой версии PHP                |
-| `8.4-fpm-<n>`, `8.5-fpm-<n>` | Номер сборки (GitHub Actions `run_number`), напр. `8.4-fpm-42`. Не меняется |
+| `8.4-fpm`, `8.5-fpm`, `8.6-fpm` | Плавающий тег: последняя сборка этой версии PHP                |
+| `8.4-fpm-<n>`, `8.5-fpm-<n>`, `8.6-fpm-<n>` | Номер сборки (GitHub Actions `run_number`), напр. `8.4-fpm-42`. Не меняется |
 
 ```dockerfile
 FROM gocpa/php:8.4-fpm-42   # фиксированная сборка
@@ -120,10 +120,12 @@ FROM gocpa/php:8.4-fpm      # всегда свежая
 # Под текущую платформу, в локальный Docker:
 docker build --build-arg PHP_VERSION=8.4 -t gocpa/php:8.4-fpm-dev .
 docker build --build-arg PHP_VERSION=8.5 -t gocpa/php:8.5-fpm-dev .
+docker build --build-arg PHP_VERSION=8.6 -t gocpa/php:8.6-fpm-dev .
 
 # Под amd64 и arm64 сразу (нужен buildx; результат пушится в registry):
 docker buildx build --build-arg PHP_VERSION=8.4 --platform linux/amd64,linux/arm64/v8 -t gocpa/php:8.4-fpm-dev --push .
 docker buildx build --build-arg PHP_VERSION=8.5 --platform linux/amd64,linux/arm64/v8 -t gocpa/php:8.5-fpm-dev --push .
+docker buildx build --build-arg PHP_VERSION=8.6 --platform linux/amd64,linux/arm64/v8 -t gocpa/php:8.6-fpm-dev --push .
 ```
 
 Проверка собранного образа (то же запускается в CI):
