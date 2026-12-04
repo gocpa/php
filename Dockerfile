@@ -17,7 +17,9 @@ LABEL org.opencontainers.image.source="https://github.com/gocpa/php" \
 
 COPY --from=composer /usr/bin/composer /usr/local/bin/composer
 
-RUN apk add --no-cache --virtual .build-deps \
+# apk upgrade — подтягиваем исправления безопасности Alpine, которых ещё нет в официальном образе php
+RUN apk upgrade --no-cache \
+    && apk add --no-cache --virtual .build-deps \
     $PHPIZE_DEPS linux-headers \
     freetype-dev icu-dev libjpeg-turbo-dev libpng-dev libwebp-dev libzip-dev oniguruma-dev postgresql-dev \
     && apk add --no-cache \
