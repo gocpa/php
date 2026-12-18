@@ -63,6 +63,7 @@ jobs:
           image-ref: ${{ env.IMAGE }}:test
           severity: HIGH,CRITICAL
           ignore-unfixed: true
+          trivyignores: .trivyignore
           exit-code: "1"
 
       - name: Log in to Docker Hub
